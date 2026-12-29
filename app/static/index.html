@@ -1,0 +1,1184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="TravelAssist AI — discover destinations, plan personalized itineraries and manage your travel budget."
+    >
+
+    <title>TravelAssist AI</title>
+
+    <!-- Shared theme management -->
+
+    <script src="/static/theme.js"></script>
+
+    <!-- Shared glass design system -->
+
+    <link rel="stylesheet" href="/static/glass.css">
+
+    <!-- Chat interface styles -->
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Markdown rendering -->
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js">
+    </script>
+
+    <!-- Markdown sanitization -->
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js">
+    </script>
+
+    <!-- Supabase authentication -->
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <!-- Application scripts -->
+
+    <script defer src="/static/session.js"></script>
+
+    <script defer src="/static/script.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Reusable SVG icon definitions -->
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="0"
+        height="0"
+        class="svg-library"
+        aria-hidden="true"
+    >
+
+        <defs>
+
+            <symbol id="icon-plane" viewBox="0 0 24 24">
+                <path d="
+                    M17 21v-8l4 4v2l-4-2
+                    M7 21v-8l-4 4v2l4-2
+                    M7 13V8a5 5 0 0 1 10 0v5
+                    M7 21h10
+                    M12 12v9
+                "></path>
+            </symbol>
+
+            <symbol id="icon-plus" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"></path>
+            </symbol>
+
+            <symbol id="icon-search" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+            </symbol>
+
+            <symbol id="icon-refresh" viewBox="0 0 24 24">
+                <path d="
+                    M20 7v5h-5
+                    M4 17v-5h5
+                    M6 8a7 7 0 0 1 11-2l3 3
+                    M18 16a7 7 0 0 1-11 2l-3-3
+                "></path>
+            </symbol>
+
+            <symbol id="icon-chat" viewBox="0 0 24 24">
+                <path d="
+                    M21 11.5
+                    a8.4 8.4 0 0 1-.9 3.8
+                    8.5 8.5 0 0 1-7.6 4.7
+                    8.4 8.4 0 0 1-3.8-.9
+                    L3 21l1.9-5.7
+                    a8.4 8.4 0 0 1-.9-3.8
+                    8.5 8.5 0 0 1 4.7-7.6
+                    8.4 8.4 0 0 1 3.8-.9h.5
+                    a8.5 8.5 0 0 1 8 8v.5z
+                "></path>
+            </symbol>
+
+            <symbol id="icon-more" viewBox="0 0 24 24">
+                <circle cx="5" cy="12" r="1"></circle>
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+            </symbol>
+
+            <symbol id="icon-edit" viewBox="0 0 24 24">
+                <path d="
+                    m14 5 5 5
+                    M4 20l4-1 12-12a2 2 0 0 0 0-3
+                    l-1-1a2 2 0 0 0-3 0L4 15z
+                "></path>
+            </symbol>
+
+            <symbol id="icon-trash" viewBox="0 0 24 24">
+                <path d="
+                    M3 6h18
+                    M8 6V3h8v3
+                    M5 6l1 15h12l1-15
+                    M10 10v7
+                    M14 10v7
+                "></path>
+            </symbol>
+
+            <symbol id="icon-logout" viewBox="0 0 24 24">
+                <path d="
+                    M10 17l5-5-5-5
+                    M15 12H3
+                    M14 3h5a2 2 0 0 1 2 2v14
+                    a2 2 0 0 1-2 2h-5
+                "></path>
+            </symbol>
+
+            <symbol id="icon-sidebar" viewBox="0 0 24 24">
+                <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                ></rect>
+
+                <path d="M9 4v16"></path>
+            </symbol>
+
+            <symbol id="icon-close" viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18"></path>
+            </symbol>
+
+            <symbol id="icon-map" viewBox="0 0 24 24">
+                <path d="
+                    M20 10
+                    c0 5-8 11-8 11
+                    S4 15 4 10
+                    a8 8 0 0 1 16 0z
+                "></path>
+
+                <circle cx="12" cy="10" r="3"></circle>
+            </symbol>
+
+            <symbol id="icon-calendar" viewBox="0 0 24 24">
+                <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="2"
+                ></rect>
+
+                <path d="
+                    M16 3v4
+                    M8 3v4
+                    M3 10h18
+                    M8 15h2
+                    M14 15h2
+                "></path>
+            </symbol>
+
+            <symbol id="icon-wallet" viewBox="0 0 24 24">
+                <path d="
+                    M20 8V5H5a2 2 0 0 0-2 2v12
+                    a2 2 0 0 0 2 2h15v-5
+                "></path>
+
+                <rect
+                    x="13"
+                    y="8"
+                    width="9"
+                    height="8"
+                    rx="2"
+                ></rect>
+
+                <path d="M16 12h1"></path>
+            </symbol>
+
+            <symbol id="icon-bookmark" viewBox="0 0 24 24">
+                <path d="
+                    M6 4h12
+                    a1 1 0 0 1 1 1v16
+                    l-7-5-7 5V5
+                    a1 1 0 0 1 1-1z
+                "></path>
+            </symbol>
+
+            <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+                <path d="M12 19V5m-7 7 7-7 7 7"></path>
+            </symbol>
+
+            <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+                <path d="M12 5v14m-7-7 7 7 7-7"></path>
+            </symbol>
+
+            <symbol id="icon-copy" viewBox="0 0 24 24">
+                <rect
+                    x="8"
+                    y="8"
+                    width="12"
+                    height="12"
+                    rx="2"
+                ></rect>
+
+                <path d="
+                    M16 8V6a2 2 0 0 0-2-2H6
+                    a2 2 0 0 0-2 2v8
+                    a2 2 0 0 0 2 2h2
+                "></path>
+            </symbol>
+
+            <symbol id="icon-check" viewBox="0 0 24 24">
+                <path d="m5 12 4 4L19 6"></path>
+            </symbol>
+
+            <symbol id="icon-globe" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <ellipse cx="12" cy="12" rx="4" ry="10"></ellipse>
+                <path d="M2 12h20"></path>
+            </symbol>
+
+            <symbol id="icon-info" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 11v6M12 7h.01"></path>
+            </symbol>
+
+        </defs>
+
+    </svg>
+
+    <!-- Authenticated application -->
+
+    <div class="app" id="chat-app" hidden>
+
+        <!-- Mobile sidebar backdrop -->
+
+        <button
+            id="sidebar-backdrop"
+            class="sidebar-backdrop"
+            type="button"
+            aria-label="Close conversation sidebar"
+            hidden
+        ></button>
+
+        <!-- Frosted-glass sidebar -->
+
+        <aside
+            id="sidebar"
+            class="sidebar"
+            aria-label="Application sidebar"
+        >
+
+            <!-- Brand -->
+
+            <div class="sidebar-brand">
+
+                <div class="brand">
+
+                    <span class="brand-icon">
+
+                        <svg
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-plane"></use>
+                        </svg>
+
+                    </span>
+
+                    <div class="brand-text">
+
+                        <h2>TravelAssist AI</h2>
+
+                        <p>Your travel companion</p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    id="close-sidebar-button"
+                    class="icon-button sidebar-close-button"
+                    type="button"
+                    aria-label="Close sidebar"
+                    title="Close sidebar"
+                >
+
+                    <svg
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <use href="#icon-close"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <!-- New conversation -->
+
+            <button
+                id="new-chat"
+                class="new-chat"
+                type="button"
+            >
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-plus"></use>
+                </svg>
+
+                <span>New conversation</span>
+
+            </button>
+
+            <!-- Conversation search -->
+
+            <div class="conversation-search">
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-search"></use>
+                </svg>
+
+                <input
+                    id="conversation-search"
+                    type="search"
+                    placeholder="Search conversations..."
+                    aria-label="Search conversation titles"
+                    autocomplete="off"
+                    maxlength="200"
+                >
+
+            </div>
+
+            <!-- Conversation history -->
+
+            <section
+                class="conversation-history"
+                aria-label="Conversation history"
+            >
+
+                <div class="conversation-history-header">
+
+                    <h2 class="conversation-history-title">
+                        Recent conversations
+                    </h2>
+
+                    <button
+                        id="refresh-conversations-button"
+                        class="history-refresh-button"
+                        type="button"
+                        aria-label="Refresh conversations"
+                        title="Refresh conversations"
+                    >
+
+                        <svg
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-refresh"></use>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <!-- Animated loading skeleton -->
+
+                <div
+                    id="history-skeleton"
+                    class="history-skeleton"
+                    aria-hidden="true"
+                    hidden
+                >
+
+                    <div class="skeleton-item"></div>
+
+                    <div class="skeleton-item"></div>
+
+                    <div class="skeleton-item"></div>
+
+                    <div class="skeleton-item"></div>
+
+                </div>
+
+                <p
+                    id="conversation-history-status"
+                    class="conversation-history-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Loading conversations...
+                </p>
+
+                <div
+                    id="conversation-list"
+                    class="conversation-list"
+                ></div>
+
+            </section>
+
+            <!-- Sidebar information -->
+
+            <div class="sidebar-description">
+
+                <div class="sidebar-description-icon">
+
+                    <svg
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <use href="#icon-globe"></use>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>Explore without limits</h3>
+
+                    <p>
+                        Discover destinations, create itineraries
+                        and plan smarter journeys.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Authenticated user profile -->
+
+            <div class="sidebar-footer">
+
+                <div class="user-profile">
+
+                    <div
+                        id="user-avatar"
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        T
+                    </div>
+
+                    <div class="user-details">
+
+                        <span id="user-name"></span>
+
+                        <span id="user-email"></span>
+
+                    </div>
+
+                </div>
+
+                <button
+                    id="logout-button"
+                    type="button"
+                >
+
+                    <svg
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <use href="#icon-logout"></use>
+                    </svg>
+
+                    <span>Sign out</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Main chat workspace -->
+
+        <main class="main">
+
+            <!-- Floating glass header -->
+
+            <header class="header">
+
+                <div class="header-left">
+
+                    <!-- Desktop collapse / mobile drawer -->
+
+                    <button
+                        id="sidebar-toggle"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Toggle conversation sidebar"
+                        aria-controls="sidebar"
+                        aria-expanded="true"
+                        title="Toggle sidebar"
+                    >
+
+                        <svg
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-sidebar"></use>
+                        </svg>
+
+                    </button>
+
+                    <div class="header-title-group">
+
+                        <h3 id="chat-title">
+                            Travel Planning Assistant
+                        </h3>
+
+                        <p class="header-subtitle">
+                            Your intelligent travel companion
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="header-actions">
+
+                    <!-- Application status -->
+
+                    <div class="status-indicator">
+
+                        <span
+                            class="status-dot"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span
+                            id="status"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            Ready
+                        </span>
+
+                    </div>
+
+                    <!-- Theme toggle -->
+
+                    <button
+                        class="icon-button theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Switch color theme"
+                        title="Switch color theme"
+                    >
+                        ☾
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Chat messages workspace -->
+
+            <div class="chat-workspace">
+
+                <section
+                    id="chat-container"
+                    class="chat-container"
+                    aria-label="Travel conversation"
+                    aria-live="polite"
+                >
+
+                    <!-- Animated welcome screen -->
+
+                    <div id="welcome" class="welcome">
+
+                        <div class="welcome-icon">
+
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                            >
+                                <use href="#icon-plane"></use>
+                            </svg>
+
+                        </div>
+
+                        <div class="welcome-heading">
+
+                            <h1>Where to next?</h1>
+
+                            <p>
+                                Beautiful journeys begin
+                                with a conversation.
+                            </p>
+
+                        </div>
+
+                        <p class="welcome-description">
+                            Discover extraordinary destinations,
+                            create personalized itineraries
+                            and turn your travel ideas into reality.
+                        </p>
+
+                        <!-- Premium suggestion cards -->
+
+                        <div class="suggestions">
+
+                            <button
+                                class="suggestion"
+                                type="button"
+                                data-query="Compare Dubai and Bangkok"
+                            >
+
+                                <span class="suggestion-icon">
+
+                                    <svg
+                                        class="icon"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-map"></use>
+                                    </svg>
+
+                                </span>
+
+                                <span class="suggestion-title">
+                                    Explore destinations
+                                </span>
+
+                                <span class="suggestion-description">
+                                    Discover your next escape
+                                </span>
+
+                            </button>
+
+                            <button
+                                class="suggestion"
+                                type="button"
+                                data-query="Plan a 3-day Singapore trip"
+                            >
+
+                                <span class="suggestion-icon">
+
+                                    <svg
+                                        class="icon"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-calendar"></use>
+                                    </svg>
+
+                                </span>
+
+                                <span class="suggestion-title">
+                                    Plan an itinerary
+                                </span>
+
+                                <span class="suggestion-description">
+                                    Make every day count
+                                </span>
+
+                            </button>
+
+                            <button
+                                class="suggestion"
+                                type="button"
+                                data-query="Calculate my travel budget"
+                            >
+
+                                <span class="suggestion-icon">
+
+                                    <svg
+                                        class="icon"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-wallet"></use>
+                                    </svg>
+
+                                </span>
+
+                                <span class="suggestion-title">
+                                    Travel on a budget
+                                </span>
+
+                                <span class="suggestion-description">
+                                    Spend smarter, explore further
+                                </span>
+
+                            </button>
+
+                            <button
+                                class="suggestion"
+                                type="button"
+                                data-query="Show my saved itineraries"
+                            >
+
+                                <span class="suggestion-icon">
+
+                                    <svg
+                                        class="icon"
+                                        aria-hidden="true"
+                                    >
+                                        <use href="#icon-bookmark"></use>
+                                    </svg>
+
+                                </span>
+
+                                <span class="suggestion-title">
+                                    Saved journeys
+                                </span>
+
+                                <span class="suggestion-description">
+                                    Revisit your adventures
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Scroll to latest message -->
+
+                <button
+                    id="scroll-bottom-button"
+                    class="icon-button scroll-bottom-button"
+                    type="button"
+                    aria-label="Scroll to latest message"
+                    title="Scroll to latest message"
+                    hidden
+                >
+
+                    <svg
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <use href="#icon-arrow-down"></use>
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <!-- Floating glass composer -->
+
+            <footer class="composer">
+
+                <form id="chat-form">
+
+                    <textarea
+                        id="query"
+                        name="query"
+                        placeholder="Ask anything about travel..."
+                        rows="1"
+                        maxlength="8000"
+                        aria-label="Travel query"
+                        required
+                    ></textarea>
+
+                    <button
+                        id="send-button"
+                        class="send-button"
+                        type="submit"
+                        aria-label="Send message"
+                        title="Send message"
+                    >
+
+                        <svg
+                            id="send-button-icon"
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-arrow-up"></use>
+                        </svg>
+
+                        <span
+                            id="send-button-spinner"
+                            class="button-spinner"
+                            aria-hidden="true"
+                            hidden
+                        ></span>
+
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    TravelAssist AI may make mistakes.
+                    Verify important travel information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- Reusable conversation item -->
+
+    <template id="conversation-item-template">
+
+        <div class="conversation-item">
+
+            <button
+                class="conversation-open-button"
+                type="button"
+            >
+
+                <svg
+                    class="icon conversation-icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-chat"></use>
+                </svg>
+
+                <span class="conversation-title"></span>
+
+            </button>
+
+            <div class="conversation-actions">
+
+                <button
+                    class="conversation-menu-button"
+                    type="button"
+                    aria-label="Conversation actions"
+                    aria-expanded="false"
+                    title="Conversation actions"
+                >
+
+                    <svg
+                        class="icon"
+                        aria-hidden="true"
+                    >
+                        <use href="#icon-more"></use>
+                    </svg>
+
+                </button>
+
+                <div class="conversation-menu" hidden>
+
+                    <button
+                        class="conversation-rename-button"
+                        type="button"
+                    >
+
+                        <svg
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-edit"></use>
+                        </svg>
+
+                        <span>Rename</span>
+
+                    </button>
+
+                    <button
+                        class="conversation-delete-button"
+                        type="button"
+                    >
+
+                        <svg
+                            class="icon"
+                            aria-hidden="true"
+                        >
+                            <use href="#icon-trash"></use>
+                        </svg>
+
+                        <span>Delete</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </template>
+
+    <!-- Conversation history group -->
+
+    <template id="conversation-group-template">
+
+        <section class="conversation-group">
+
+            <h3 class="conversation-group-title"></h3>
+
+            <div class="conversation-group-items"></div>
+
+        </section>
+
+    </template>
+
+    <!-- Assistant response actions -->
+
+    <template id="message-actions-template">
+
+        <div class="message-actions">
+
+            <button
+                class="copy-message-button"
+                type="button"
+                aria-label="Copy assistant response"
+                title="Copy response"
+            >
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-copy"></use>
+                </svg>
+
+                <span>Copy</span>
+
+            </button>
+
+        </div>
+
+    </template>
+
+    <!-- Animated assistant typing indicator -->
+
+    <template id="typing-indicator-template">
+
+        <div class="typing-indicator">
+
+            <div
+                class="typing-dots"
+                aria-hidden="true"
+            >
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+            <span class="typing-label">
+                Planning your request...
+            </span>
+
+        </div>
+
+    </template>
+
+    <!-- Rename conversation dialog -->
+
+    <dialog
+        id="rename-conversation-dialog"
+        class="conversation-dialog"
+        aria-labelledby="rename-dialog-title"
+    >
+
+        <form id="rename-conversation-form">
+
+            <div class="dialog-icon">
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-edit"></use>
+                </svg>
+
+            </div>
+
+            <h2 id="rename-dialog-title">
+                Rename conversation
+            </h2>
+
+            <p class="dialog-description">
+                Give this conversation a meaningful name.
+            </p>
+
+            <label for="rename-conversation-input">
+                Conversation title
+            </label>
+
+            <input
+                id="rename-conversation-input"
+                type="text"
+                minlength="1"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="Enter conversation title"
+                required
+            >
+
+            <p
+                id="rename-conversation-error"
+                class="dialog-error"
+                role="alert"
+                hidden
+            ></p>
+
+            <div class="dialog-actions">
+
+                <button
+                    id="cancel-rename-button"
+                    class="dialog-secondary-button"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="confirm-rename-button"
+                    class="dialog-primary-button"
+                    type="submit"
+                >
+                    Save changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Delete conversation dialog -->
+
+    <dialog
+        id="delete-conversation-dialog"
+        class="conversation-dialog"
+        aria-labelledby="delete-dialog-title"
+    >
+
+        <form id="delete-conversation-form">
+
+            <div class="dialog-icon danger-icon">
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-trash"></use>
+                </svg>
+
+            </div>
+
+            <h2 id="delete-dialog-title">
+                Delete conversation?
+            </h2>
+
+            <p>
+
+                This will permanently delete
+
+                <strong id="delete-conversation-title"></strong>
+
+                and its conversation history.
+
+            </p>
+
+            <div class="dialog-information">
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-info"></use>
+                </svg>
+
+                <p class="dialog-description">
+                    Your saved trips and itineraries
+                    will not be deleted.
+                </p>
+
+            </div>
+
+            <p
+                id="delete-conversation-error"
+                class="dialog-error"
+                role="alert"
+                hidden
+            ></p>
+
+            <div class="dialog-actions">
+
+                <button
+                    id="cancel-delete-button"
+                    class="dialog-secondary-button"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="confirm-delete-button"
+                    class="dialog-danger-button"
+                    type="submit"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Toast notifications -->
+
+    <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="false"
+    ></div>
+
+    <template id="toast-template">
+
+        <div class="toast">
+
+            <span class="toast-icon">
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-check"></use>
+                </svg>
+
+            </span>
+
+            <span class="toast-message"></span>
+
+            <button
+                class="toast-close-button"
+                type="button"
+                aria-label="Dismiss notification"
+            >
+
+                <svg
+                    class="icon"
+                    aria-hidden="true"
+                >
+                    <use href="#icon-close"></use>
+                </svg>
+
+            </button>
+
+        </div>
+
+    </template>
+
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+
+/* Shared glass design tokens and motion */
+
+:root {
+    color-scheme: light;
+
+    --text: #000000;
+    --muted: #000000;
+    --sidebar-muted: #000000;
+
+    --primary: #08786f;
+    --primary-hover: #075e59;
+    --accent: #08665e;
+
+    --background: #e7f5f1;
+    --surface: rgba(255, 255, 255, 0.78);
+    --glass: rgba(255, 255, 255, 0.57);
+    --border: rgba(19, 83, 78, 0.22);
+
+    --sidebar: var(--glass);
+    --sidebar-hover: rgba(8, 120, 111, 0.09);
+    --sidebar-active: rgba(8, 120, 111, 0.16);
+
+    --gradient: linear-gradient(
+        135deg,
+        #d6f5e9,
+        #e2edfc 55%,
+        #eee4fa
+    );
+
+    --orb-one: #8be1c9;
+    --orb-two: #a7c4ff;
+
+    --shadow: 0 12px 40px rgba(20, 70, 85, 0.10);
+
+    --danger: #b91c1c;
+    --danger-hover: #991b1b;
+
+    --error-text: #991b1b;
+    --error-surface: #fff1f2;
+    --success-text: #14632f;
+
+    --code-surface: rgba(8, 120, 111, 0.08);
+}
+
+/* Dark theme */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --text: #ffffff;
+    --muted: #ffffff;
+    --sidebar-muted: #ffffff;
+
+    --primary: #08786f;
+    --primary-hover: #09665f;
+    --accent: #79f0db;
+
+    --background: #102133;
+    --surface: rgba(20, 40, 57, 0.90);
+    --glass: rgba(16, 35, 54, 0.74);
+    --border: rgba(210, 245, 255, 0.25);
+
+    --sidebar-hover: rgba(121, 240, 219, 0.09);
+    --sidebar-active: rgba(121, 240, 219, 0.17);
+
+    --gradient: linear-gradient(
+        135deg,
+        #0c1c31,
+        #153b45 55%,
+        #29203f
+    );
+
+    --orb-one: #176b64;
+    --orb-two: #394b91;
+
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.24);
+
+    --error-text: #ffd0d0;
+    --error-surface: #461d2c;
+    --success-text: #a2f8c5;
+
+    --code-surface: rgba(121, 240, 219, 0.10);
+}
+
+/* Animated background */
+
+body {
+    color: var(--text);
+    background: var(--gradient);
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+
+    width: min(54vw, 560px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+    opacity: 0.55;
+
+    animation: ambient-drift 18s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: var(--orb-one);
+    top: -15%;
+    right: 8%;
+}
+
+body::after {
+    background: var(--orb-two);
+    bottom: -18%;
+    left: 5%;
+
+    animation-delay: -9s;
+}
+
+/* Background movement */
+
+@keyframes ambient-drift {
+    to {
+        transform: translate3d(55px, 35px, 0) scale(1.12);
+    }
+}
+
+/* Element entrance */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating travel logo */
+
+@keyframes float-logo {
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Loading spinner */
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Assistant typing indicator */
+
+@keyframes typing {
+    50% {
+        transform: translateY(-4px);
+        opacity: 0.45;
+    }
+}
+
+/* Skeleton loading */
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Shared form controls */
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Accessible keyboard focus */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Preserve native hidden elements */
+
+[hidden] {
+    display: none !important;
+}
+
+/* High-contrast placeholders */
+
+::placeholder {
+    color: var(--text);
+    opacity: 1;
+}
+
+/* Shared glass icon buttons */
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 13px;
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 20px;
+
+    transition:
+        transform 0.18s,
+        background 0.2s;
+}
+
+.icon-button:hover {
+    transform: translateY(-2px);
+    background: var(--sidebar-hover);
+}
+
+.icon-button:active {
+    transform: scale(0.96);
+}
+
+/* Screen reader accessibility */
+
+.sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Sign in to TravelAssist AI, your intelligent travel planning companion."
+    >
+
+    <title>Sign in | TravelAssist AI</title>
+
+    <!-- Apply theme before rendering -->
+
+    <script src="/static/theme.js"></script>
+
+    <!-- Shared design system -->
+
+    <link rel="stylesheet" href="/static/glass.css">
+
+    <!-- Authentication styles -->
+
+    <link rel="stylesheet" href="/static/auth.css">
+
+    <!-- Supabase -->
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <!-- Authentication scripts -->
+
+    <script defer src="/static/session.js"></script>
+
+    <script defer src="/static/auth.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Theme toggle -->
+
+    <header class="auth-header">
+
+        <button
+            class="icon-button theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch color theme"
+            title="Switch color theme"
+        >
+            <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="
+                    M20.9 13.35
+                    A9 9 0 0 1 10.65 3.1
+                    A9 9 0 1 0 20.9 13.35
+                    Z
+                "></path>
+            </svg>
+
+        </button>
+
+    </header>
+
+    <!-- Authentication container -->
+
+    <main class="auth-container">
+
+        <!-- Animated branding -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="
+                        M17 21v-8l4 4v2
+                        l-4-2
+                    "></path>
+
+                    <path d="
+                        M7 21v-8l-4 4v2
+                        l4-2
+                    "></path>
+
+                    <path d="
+                        M7 13V8
+                        a5 5 0 0 1 10 0
+                        v5
+                    "></path>
+
+                    <path d="M7 21h10"></path>
+
+                    <path d="M12 12v9"></path>
+
+                </svg>
+
+            </div>
+
+            <h1>TravelAssist AI</h1>
+
+            <p>Beautiful journeys begin here.</p>
+
+        </div>
+
+        <!-- Glass authentication card -->
+
+        <section
+            class="auth-card"
+            aria-labelledby="auth-title"
+        >
+
+            <div class="auth-card-header">
+
+                <h2 id="auth-title">
+                    Welcome back
+                </h2>
+
+                <p id="auth-subtitle">
+                    Sign in to continue your adventure.
+                </p>
+
+            </div>
+
+            <!-- Authentication form -->
+
+            <form id="auth-form">
+
+                <!-- Full name: signup only -->
+
+                <div
+                    id="name-group"
+                    class="form-group"
+                    hidden
+                >
+
+                    <label for="full-name">
+                        Full name
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <svg
+                            class="input-icon"
+                            width="19"
+                            height="19"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <circle
+                                cx="12"
+                                cy="8"
+                                r="4"
+                            ></circle>
+
+                            <path d="
+                                M4 21v-2
+                                a8 8 0 0 1 16 0v2
+                            "></path>
+                        </svg>
+
+                        <input
+                            id="full-name"
+                            name="full-name"
+                            type="text"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            maxlength="150"
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Email address -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <svg
+                            class="input-icon"
+                            width="19"
+                            height="19"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2"
+                            ></rect>
+
+                            <path d="m3 7 9 6 9-6"></path>
+
+                        </svg>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            maxlength="255"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <svg
+                            class="input-icon"
+                            width="19"
+                            height="19"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="4"
+                                y="11"
+                                width="16"
+                                height="10"
+                                rx="2"
+                            ></rect>
+
+                            <path d="
+                                M8 11V7
+                                a4 4 0 0 1 8 0v4
+                            "></path>
+
+                            <path d="M12 15v2"></path>
+
+                        </svg>
+
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <!-- Password visibility -->
+
+                        <button
+                            id="password-toggle"
+                            class="password-toggle"
+                            type="button"
+                            aria-label="Show password"
+                            aria-controls="password"
+                            aria-pressed="false"
+                            title="Show password"
+                        >
+
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="
+                                    M2 12s3.5-7 10-7
+                                    10 7 10 7
+                                    -3.5 7-10 7
+                                    -10-7-10-7
+                                "></path>
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3"
+                                ></circle>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Submit button -->
+
+                <button
+                    id="auth-submit"
+                    class="auth-submit"
+                    type="submit"
+                >
+
+                    <span id="auth-submit-label">
+                        Sign in
+                    </span>
+
+                    <svg
+                        id="auth-submit-icon"
+                        class="submit-icon"
+                        width="19"
+                        height="19"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M5 12h14"></path>
+
+                        <path d="m12 5 7 7-7 7"></path>
+
+                    </svg>
+
+                    <span
+                        id="auth-spinner"
+                        class="auth-spinner"
+                        aria-hidden="true"
+                        hidden
+                    ></span>
+
+                </button>
+
+            </form>
+
+            <!-- Authentication feedback -->
+
+            <p
+                id="auth-message"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+            ></p>
+
+            <!-- Signin and signup switching -->
+
+            <div class="auth-divider">
+
+                <span></span>
+
+                <p>or</p>
+
+                <span></span>
+
+            </div>
+
+            <div class="auth-switch">
+
+                <button
+                    id="toggle-auth"
+                    type="button"
+                >
+                    New user? Create account
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Authentication footer -->
+
+        <footer class="auth-footer">
+
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle
+                    cx="12"
+                    cy="12"
+                    r="10"
+                ></circle>
+
+                <path d="M2 12h20"></path>
+
+                <ellipse
+                    cx="12"
+                    cy="12"
+                    rx="4"
+                    ry="10"
+                ></ellipse>
+
+            </svg>
+
+            <p>Travel smarter. Explore further.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
