@@ -18,6 +18,15 @@ secure authentication and a premium glassmorphism interface.**
 
 <br>
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Application-08786F?style=for-the-badge&logo=render&logoColor=white)](https://travelassist-ai.onrender.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Balajibalu7899/ai-travel-assistant)
+[![API Documentation](https://img.shields.io/badge/API-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://travelassist-ai.onrender.com/docs)
+[![Deployment](https://img.shields.io/badge/Deployment-Deployed-22C55E?style=for-the-badge)](https://travelassist-ai.onrender.com)
+
+> Free-tier demo: the first request after inactivity may take 50 seconds or longer. Sign in to use the assistant.
+
+<br>
+
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-Agentic_AI-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Memory-7C3AED?style=for-the-badge)
@@ -698,7 +707,7 @@ agent based on the user request and available tools.
 
 ## 🧰 Custom AI Tools
 
-Custom LangChain tools extend the capabilities of the
+The agent integrates 12 custom travel tools. Custom LangChain tools extend the capabilities of the
 underlying language model beyond text generation.
 
 All tool definitions are centralized in:
@@ -1230,7 +1239,7 @@ flowchart TD
 | Testing            | Pytest, Pytest Asyncio  | Automated testing                    |
 | Code Quality       | Ruff                    | Linting and formatting               |
 | Package Management | UV                      | Dependency management                |
-| Deployment Target  | Render                  | Application hosting                  |
+| Deployment Hosting | Render                  | Application hosting                  |
 
 ---
 
@@ -1312,6 +1321,7 @@ ai-travel-assistant/
 ├── alembic.ini
 ├── pyproject.toml
 ├── uv.lock
+├── render.yaml
 └── README.md
 ```
 
@@ -1352,7 +1362,7 @@ Before running the application, ensure that you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-travel-assistant.git
+git clone https://github.com/Balajibalu7899/ai-travel-assistant.git
 
 cd ai-travel-assistant
 ```
@@ -1424,8 +1434,9 @@ For local development, use:
 http://127.0.0.1:8000
 ```
 
-Add the corresponding production application URL
-when deploying the application.
+For production, set the Site URL to `https://travelassist-ai.onrender.com`.
+Allow the production and local authentication redirect URLs, including
+`https://travelassist-ai.onrender.com/auth` and `http://127.0.0.1:8000/auth`.
 
 ### 6. Apply Database Migrations
 
@@ -1523,11 +1534,10 @@ Pydantic Settings.
 
 ### Agent and HTTP Configuration
 
-| Variable              | Description                          | Example Default |
-| --------------------- | ------------------------------------ | --------------- |
-| HTTP_TIMEOUT          | External HTTP timeout                | 15              |
-| AGENT_RECURSION_LIMIT | Agent execution recursion limit      | 25              |
-| DEMO_USER_ID          | Development and seed user identifier | See template    |
+| Variable              | Description                     | Example Default |
+| --------------------- | ------------------------------- | --------------- |
+| HTTP_TIMEOUT          | External HTTP timeout           | 15              |
+| AGENT_RECURSION_LIMIT | Agent execution recursion limit | 25              |
 
 Refer to `.env.example` for the complete configuration.
 
@@ -1909,7 +1919,7 @@ node --check app/static/session.js
 
 ## ☁️ Deployment
 
-TravelAssist AI is designed to run as a single FastAPI
+TravelAssist AI is deployed on Render as a single FastAPI
 web service, serving both the backend APIs and the
 frontend application.
 
@@ -2024,7 +2034,7 @@ flowchart TD
     style TRAVEL fill:#29251C,stroke:#FBBF24,color:#FFFFFF,stroke-width:2px
 ```
 
-### Intended Hosting Stack
+### Hosting Stack
 
 <div align="center">
 
@@ -2062,7 +2072,7 @@ uv run alembic upgrade head
 Production application start command:
 
 ```bash
-uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
 ```
 
 Deployment configuration must include:
@@ -2075,8 +2085,29 @@ Deployment configuration must include:
 - Database migrations.
 - Application health endpoint.
 
-The production deployment URL will be added after
-successful deployment and verification.
+### Live Deployment
+
+| Resource          | URL                                                                        |
+| ----------------- | -------------------------------------------------------------------------- |
+| Live Application  | [Launch TravelAssist AI](https://travelassist-ai.onrender.com)             |
+| API Documentation | [Swagger UI](https://travelassist-ai.onrender.com/docs)                    |
+| Health Check      | [Application Health](https://travelassist-ai.onrender.com/health)          |
+| Source Code       | [GitHub Repository](https://github.com/Balajibalu7899/ai-travel-assistant) |
+
+### Hosting Configuration
+
+- Render free web service with HTTPS.
+- Blueprint-based infrastructure configuration in [`render.yaml`](render.yaml).
+- GitHub-based continuous deployment from the `main` branch.
+- Locked production dependencies installed with UV.
+- Supabase PostgreSQL and authentication.
+- Groq LLM inference.
+- Private environment variables configured in the Render dashboard.
+- Database migrations applied separately before deployment.
+
+> **Free-tier note:** The initial request after inactivity may take
+> 50 seconds or longer due to cold-start behavior. AI responses
+> depend on external API availability and provider usage limits.
 
 ---
 
@@ -2300,7 +2331,7 @@ distribution terms are finalized.
 
 <div align="center">
 
-### Balaji
+### [Balaji](https://github.com/Balajibalu7899)
 
 **TravelAssist AI — Full-Stack Agentic AI Application**
 
