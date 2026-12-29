@@ -1,0 +1,83 @@
+services:
+  - type: web
+    name: travelassist-ai
+    runtime: python
+    plan: free
+    branch: main
+
+    buildCommand: uv sync --locked --no-dev
+
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+
+    healthCheckPath: /health
+
+    envVars:
+      # Python runtime
+      - key: PYTHON_VERSION
+        value: "3.11.18"
+
+      # Application configuration
+      - key: APP_NAME
+        value: "TravelAssist AI"
+
+      - key: APP_VERSION
+        value: "0.1.0"
+
+      - key: APP_ENV
+        value: production
+
+      - key: APP_DEBUG
+        value: "false"
+
+      # Groq configuration
+      - key: GROQ_API_KEY
+        sync: false
+
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+
+      - key: GROQ_TEMPERATURE
+        value: "0.1"
+
+      - key: GROQ_MAX_TOKENS
+        value: "2048"
+
+      - key: GROQ_TIMEOUT
+        value: "60"
+
+      - key: GROQ_MAX_RETRIES
+        value: "2"
+
+      # PostgreSQL configuration
+      - key: DATABASE_URL
+        sync: false
+
+      - key: DATABASE_POOL_SIZE
+        value: "3"
+
+      - key: DATABASE_MAX_OVERFLOW
+        value: "2"
+
+      - key: DATABASE_POOL_TIMEOUT
+        value: "30"
+
+      - key: DATABASE_POOL_RECYCLE
+        value: "1800"
+
+      - key: DATABASE_CONNECT_TIMEOUT
+        value: "10"
+
+      # Supabase authentication
+      - key: SUPABASE_URL
+        sync: false
+
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+
+      # HTTP client configuration
+      - key: HTTP_TIMEOUT
+        value: "15"
+
+      # Agent configuration
+      - key: AGENT_RECURSION_LIMIT
+        value: "25"
