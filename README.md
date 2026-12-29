@@ -1,5 +1,5 @@
 <!-- ====================================================== -->
-<!--                    HERO BANNER                         -->
+<!--                     HERO BANNER                        -->
 <!-- ====================================================== -->
 
 <div align="center">
@@ -23,8 +23,6 @@ secure authentication and a premium glassmorphism interface.**
 [![API Documentation](https://img.shields.io/badge/API-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://travelassist-ai.onrender.com/docs)
 [![Deployment](https://img.shields.io/badge/Deployment-Deployed-22C55E?style=for-the-badge)](https://travelassist-ai.onrender.com)
 
-> Free-tier demo: the first request after inactivity may take 50 seconds or longer. Sign in to use the assistant.
-
 <br>
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -45,10 +43,11 @@ secure authentication and a premium glassmorphism interface.**
 ![Pytest](https://img.shields.io/badge/Pytest-Testing-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 ![Ruff](https://img.shields.io/badge/Ruff-Code_Quality-FCC21B?style=flat-square&logo=ruff&logoColor=black)
 ![UV](https://img.shields.io/badge/UV-Package_Manager-DE5FE9?style=flat-square&logo=uv&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Cloud_Hosting-000000?style=flat-square&logo=render&logoColor=white)
 
 <br>
 
-[Overview](#-overview) •
+[Live Demo](https://travelassist-ai.onrender.com) •
 [Features](#-key-features) •
 [Showcase](#-application-showcase) •
 [Architecture](#-system-architecture) •
@@ -57,20 +56,21 @@ secure authentication and a premium glassmorphism interface.**
 
 </div>
 
----
+> **Live Demo Notice:** TravelAssist AI is hosted on Render's
+> free tier. The first request after inactivity may take
+> 50 seconds or longer due to cold-start behavior.
+> Authentication is required to use the AI assistant.
 
-<!-- ====================================================== -->
-<!--                       OVERVIEW                         -->
-<!-- ====================================================== -->
+---
 
 ## 🌍 Overview
 
 **TravelAssist AI** is a full-stack agentic AI application
-that simplifies travel planning through natural language
-conversations.
+designed to simplify travel planning through natural
+language conversations.
 
 The application combines large language model reasoning,
-custom tool calling, asynchronous backend services and
+12 custom AI tools, asynchronous backend services and
 persistent database-backed memory to deliver personalized
 travel assistance.
 
@@ -94,7 +94,7 @@ through a single conversational interface.
       <h2>🤖</h2>
       <strong>Agentic AI</strong>
       <br>
-      Dynamic tool calling
+      12 custom AI tools
     </td>
     <td align="center" width="25%">
       <h2>🧠</h2>
@@ -109,10 +109,10 @@ through a single conversational interface.
       User-isolated data
     </td>
     <td align="center" width="25%">
-      <h2>🎨</h2>
-      <strong>Premium UI</strong>
+      <h2>☁️</h2>
+      <strong>Cloud Deployment</strong>
       <br>
-      Animated glass design
+      Public HTTPS application
     </td>
   </tr>
 </table>
@@ -121,131 +121,124 @@ through a single conversational interface.
 
 ---
 
-<!-- ====================================================== -->
-<!--                      KEY FEATURES                      -->
-<!-- ====================================================== -->
+## 📑 Table of Contents
 
-## ✨ Key Features
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-### 🤖 Intelligent Travel Agent
-
-- Natural language travel planning
-- Dynamic AI tool selection
-- Destination discovery
-- Destination comparison
-- Personalized itinerary generation
-- Context-aware recommendations
-- Multi-step agent reasoning
-
-    </td>
-    <td width="50%" valign="top">
-
-### 🌐 Travel Information
-
-- Weather information retrieval
-- Currency conversion
-- Travel budget estimation
-- Destination information
-- Travel expense calculations
-- External API integrations
-- Database-backed travel information
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-### 🧠 Persistent Memory
-
-- PostgreSQL-backed checkpoints
-- Context-aware follow-up questions
-- Conversation restoration
-- Independent conversation threads
-- Persistent conversation history
-- User-specific memory isolation
-
-    </td>
-    <td width="50%" valign="top">
-
-### 💬 Conversation Management
-
-- Create new conversations
-- Open previous conversations
-- Search conversation titles
-- Rename conversations
-- Delete conversations
-- Date-based history grouping
-- Restore the active conversation
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-### 🔐 Authentication
-
-- Supabase email authentication
-- User registration
-- Email verification support
-- Sign-in and sign-out
-- Bearer token validation
-- Protected API endpoints
-- User ownership enforcement
-
-    </td>
-    <td width="50%" valign="top">
-
-### 🎨 Premium User Interface
-
-- Animated glassmorphism design
-- Persistent light and dark themes
-- Collapsible sidebar
-- Responsive mobile navigation
-- Interactive suggestion cards
-- Animated typing indicators
-- Markdown response rendering
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-### 🗺️ Itinerary Management
-
-- Personalized travel itineraries
-- Database-backed persistence
-- Save travel plans
-- Retrieve saved itineraries
-- User-specific travel records
-- Independent itinerary storage
-
-    </td>
-    <td width="50%" valign="top">
-
-### ⚡ User Experience
-
-- Conversation loading skeletons
-- Animated send button
-- Copy assistant responses
-- Toast notifications
-- Scroll-to-latest control
-- Password visibility toggle
-- Reduced-motion support
-
-      </td>
-
-    </tr>
-  </table>
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Application Showcase](#-application-showcase)
+- [System Architecture](#-system-architecture)
+- [Agent Execution Workflow](#-agent-execution-workflow)
+- [Custom AI Tools](#-custom-ai-tools)
+- [Persistent Conversational Memory](#-persistent-conversational-memory)
+- [Authentication and Security](#-authentication-and-security)
+- [Asynchronous Resource Management](#-asynchronous-resource-management)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [API Reference](#-api-reference)
+- [Example Prompts](#-example-prompts)
+- [Testing and Code Quality](#-testing-and-code-quality)
+- [Deployment](#-deployment)
+- [Design Decisions](#-design-decisions)
+- [Limitations](#-limitations)
+- [Future Enhancements](#-future-enhancements)
+- [Engineering Highlights](#-engineering-highlights)
 
 ---
 
-<!-- ====================================================== -->
-<!--                   APPLICATION SHOWCASE                 -->
-<!-- ====================================================== -->
+## ✨ Key Features
+
+### 🤖 Intelligent Travel Agent
+
+- Natural language travel planning.
+- Dynamic selection of 12 custom AI tools.
+- Destination discovery and comparison.
+- Personalized itinerary generation.
+- Context-aware travel recommendations.
+- Multi-step agent execution.
+- LLM integration through Groq.
+
+### 🌐 Travel Information
+
+- Weather information retrieval.
+- Currency conversion.
+- Travel budget estimation.
+- Destination information.
+- Travel expense calculations.
+- External API integrations.
+- Database-backed travel information.
+
+### 🧠 Persistent Memory
+
+- PostgreSQL-backed LangGraph checkpoints.
+- Context-aware follow-up questions.
+- Conversation restoration after browser refresh.
+- Independent conversation threads.
+- Persistent conversation history.
+- User-specific memory isolation.
+
+### 💬 Conversation Management
+
+- Create new conversations.
+- Open previous conversations.
+- Search loaded conversation titles.
+- Rename existing conversations.
+- Delete conversations and checkpoint data.
+- Date-based conversation history grouping.
+- Restore the previously opened conversation.
+
+### 🔐 Authentication
+
+- Supabase email authentication.
+- User registration.
+- Email verification support.
+- Sign-in and sign-out.
+- Bearer token validation.
+- Protected API endpoints.
+- User ownership enforcement.
+- User profile synchronization.
+
+### 🎨 Premium User Interface
+
+- Animated glassmorphism design.
+- Persistent light and dark themes.
+- Collapsible desktop sidebar.
+- Responsive mobile navigation.
+- Interactive travel suggestion cards.
+- Animated typing indicators.
+- Markdown response rendering.
+- HTML sanitization using DOMPurify.
+
+### 🗺️ Itinerary Management
+
+- Personalized travel itineraries.
+- Database-backed persistence.
+- Save travel plans.
+- Retrieve saved itineraries.
+- User-specific travel records.
+- Independent itinerary storage.
+
+### ⚡ User Experience
+
+- Conversation loading skeletons.
+- Animated send button.
+- Copy assistant responses.
+- Toast notifications.
+- Scroll-to-latest control.
+- Password visibility toggle.
+- Reduced-motion accessibility support.
+
+### ☁️ Cloud Deployment
+
+- Public HTTPS application.
+- Render cloud hosting.
+- Blueprint-based deployment configuration.
+- GitHub-based continuous deployment.
+- External PostgreSQL persistence.
+- Environment-based credential management.
+
+---
 
 ## 📸 Application Showcase
 
@@ -340,11 +333,13 @@ high-contrast typography and persistent theme preferences.
   </tr>
 </table>
 
----
+<div align="center">
 
-<!-- ====================================================== -->
-<!--                   SYSTEM ARCHITECTURE                  -->
-<!-- ====================================================== -->
+[![Try TravelAssist AI](https://img.shields.io/badge/Try_TravelAssist_AI-Live_Application-08786F?style=for-the-badge)](https://travelassist-ai.onrender.com)
+
+</div>
+
+---
 
 ## 🏗️ System Architecture
 
@@ -419,15 +414,19 @@ flowchart TD
     subgraph BUSINESS["04 · TOOLS AND BUSINESS SERVICES"]
         direction TB
 
-        TOOLS["🧰 Custom Travel Tools"]
+        TOOLS["🧰 12 Custom Travel Tools"]
 
         subgraph SERVICE_GROUP["Travel Services"]
             direction LR
 
             WEATHER["🌤️ Weather"]
+
             CURRENCY["💱 Currency"]
+
             BUDGET["💰 Budget"]
+
             DESTINATION["📍 Destination"]
+
             ITINERARY["🗺️ Itinerary"]
         end
 
@@ -567,12 +566,9 @@ flowchart TD
 | Agent State       | LangGraph              | Persistent conversational state           |
 | Business Services | Python, HTTPX          | Travel operations and API integrations    |
 | Persistence       | PostgreSQL, SQLAlchemy | Application data and conversation storage |
+| Deployment        | Render, GitHub         | Cloud hosting and continuous deployment   |
 
 ---
-
-<!-- ====================================================== -->
-<!--                   AGENT WORKFLOW                       -->
-<!-- ====================================================== -->
 
 ## 🤖 Agent Execution Workflow
 
@@ -626,7 +622,7 @@ flowchart TD
 
     RENDER["🖥️ Render Markdown Response"]
 
-    END(["✅ Context-Aware Travel Assistance"])
+    FINISH(["✅ Context-Aware Travel Assistance"])
 
     START --> API
 
@@ -652,7 +648,7 @@ flowchart TD
 
     SAVE --> RENDER
 
-    RENDER --> END
+    RENDER --> FINISH
 
     classDef terminal fill:#08786F,stroke:#5EEAD4,color:#FFFFFF,stroke-width:2px;
 
@@ -666,7 +662,7 @@ flowchart TD
 
     classDef frontend fill:#143D40,stroke:#2DD4BF,color:#FFFFFF,stroke-width:1.5px;
 
-    class START,END terminal;
+    class START,FINISH terminal;
 
     class API,AUTH backend;
 
@@ -701,16 +697,13 @@ agent based on the user request and available tools.
 
 ---
 
-<!-- ====================================================== -->
-<!--                     CUSTOM TOOLS                       -->
-<!-- ====================================================== -->
-
 ## 🧰 Custom AI Tools
 
-The agent integrates 12 custom travel tools. Custom LangChain tools extend the capabilities of the
-underlying language model beyond text generation.
+TravelAssist AI integrates 12 custom LangChain tools
+that extend the capabilities of the underlying
+language model beyond text generation.
 
-All tool definitions are centralized in:
+The tool definitions are centralized in:
 
 ```text
 app/agents/tools.py
@@ -724,22 +717,19 @@ app/agents/tools.py
       <h2>📍</h2>
       <strong>Destination Discovery</strong>
       <br><br>
-      Explore travel destinations and retrieve
-      destination information.
+      Explore and compare travel destinations.
     </td>
     <td align="center" width="33%">
       <h2>🌤️</h2>
       <strong>Weather Information</strong>
       <br><br>
-      Retrieve weather information to support
-      travel planning.
+      Retrieve weather information for travel planning.
     </td>
     <td align="center" width="33%">
       <h2>💱</h2>
       <strong>Currency Conversion</strong>
       <br><br>
-      Convert monetary values between
-      supported currencies.
+      Convert monetary values between supported currencies.
     </td>
   </tr>
   <tr>
@@ -747,22 +737,19 @@ app/agents/tools.py
       <h2>💰</h2>
       <strong>Budget Estimation</strong>
       <br><br>
-      Calculate estimated travel costs
-      and expenses.
+      Calculate estimated travel costs and expenses.
     </td>
     <td align="center">
       <h2>🗺️</h2>
       <strong>Itinerary Planning</strong>
       <br><br>
-      Assist with personalized travel
-      schedules and activities.
+      Assist with personalized travel schedules and activities.
     </td>
     <td align="center">
       <h2>💾</h2>
       <strong>Itinerary Management</strong>
       <br><br>
-      Save and retrieve persistent
-      user-specific travel plans.
+      Save and retrieve persistent user-specific travel plans.
     </td>
   </tr>
 </table>
@@ -785,7 +772,7 @@ flowchart TD
 
     AGENT["🤖 LangChain Agent"]
 
-    REGISTRY["Custom Tool Registry<br/>TRAVEL_TOOLS"]
+    REGISTRY["12 Custom Travel Tools"]
 
     AGENT <--> REGISTRY
 
@@ -841,10 +828,6 @@ service modules, maintaining separation between AI
 orchestration and application operations.
 
 ---
-
-<!-- ====================================================== -->
-<!--                    PERSISTENT MEMORY                   -->
-<!-- ====================================================== -->
 
 ## 🧠 Persistent Conversational Memory
 
@@ -968,10 +951,6 @@ flowchart TD
 
 ---
 
-<!-- ====================================================== -->
-<!--                 AUTHENTICATION AND SECURITY            -->
-<!-- ====================================================== -->
-
 ## 🔐 Authentication and Security
 
 Authentication is implemented using Supabase Auth.
@@ -1001,7 +980,6 @@ accessing protected application resources.
         "noteTextColor": "#FFFFFF",
         "activationBkgColor": "#172F50",
         "activationBorderColor": "#60A5FA",
-        "sequenceNumberColor": "#FFFFFF",
         "fontFamily": "Arial"
     }
 }}%%
@@ -1075,14 +1053,11 @@ sequenceDiagram
 | Markdown Security     | DOMPurify sanitization                           |
 | Execution Control     | Agent timeout and recursion limit                |
 | Error Handling        | Controlled API error responses                   |
+| Transport Security    | HTTPS on Render                                  |
 
 Sensitive credentials are excluded from version control.
 
 ---
-
-<!-- ====================================================== -->
-<!--                  APPLICATION LIFECYCLE                 -->
-<!-- ====================================================== -->
 
 ## ⚡ Asynchronous Resource Management
 
@@ -1090,7 +1065,8 @@ TravelAssist AI manages shared application resources
 through the FastAPI lifespan.
 
 This avoids unnecessarily rebuilding the AI agent or
-recreating network clients for every incoming request.
+recreating authentication network clients for every
+incoming request.
 
 ```mermaid
 %%{init: {
@@ -1144,7 +1120,7 @@ flowchart TD
 
     DISPOSE["Dispose Database Connection Pool"]
 
-    END(["✅ Resource Cleanup Complete"])
+    FINISH(["✅ Resource Cleanup Complete"])
 
     START --> HTTP
 
@@ -1164,7 +1140,7 @@ flowchart TD
 
     CLOSE --> DISPOSE
 
-    DISPOSE --> END
+    DISPOSE --> FINISH
 
     classDef lifecycle fill:#08786F,stroke:#5EEAD4,color:#FFFFFF;
 
@@ -1174,7 +1150,7 @@ flowchart TD
 
     classDef ai fill:#30244D,stroke:#A78BFA,color:#FFFFFF;
 
-    class START,SHUTDOWN,END lifecycle;
+    class START,SHUTDOWN,FINISH lifecycle;
 
     class HTTP,API,AUTH,RESET,CLOSE,DISPOSE resource;
 
@@ -1198,10 +1174,6 @@ flowchart TD
 - Graceful application resource cleanup.
 
 ---
-
-<!-- ====================================================== -->
-<!--                    TECHNOLOGY STACK                    -->
-<!-- ====================================================== -->
 
 ## 💻 Technology Stack
 
@@ -1239,13 +1211,10 @@ flowchart TD
 | Testing            | Pytest, Pytest Asyncio  | Automated testing                    |
 | Code Quality       | Ruff                    | Linting and formatting               |
 | Package Management | UV                      | Dependency management                |
-| Deployment Hosting | Render                  | Application hosting                  |
+| Version Control    | Git, GitHub             | Source code management               |
+| Deployment         | Render                  | Cloud application hosting            |
 
 ---
-
-<!-- ====================================================== -->
-<!--                    PROJECT STRUCTURE                   -->
-<!-- ====================================================== -->
 
 ## 📁 Project Structure
 
@@ -1339,25 +1308,22 @@ ai-travel-assistant/
 | `migrations`   | Database schema version control                        |
 | `tests`        | Automated application tests                            |
 | `docs`         | Project screenshots and documentation                  |
+| `render.yaml`  | Cloud deployment configuration                         |
 
 ---
-
-<!-- ====================================================== -->
-<!--                     INSTALLATION                       -->
-<!-- ====================================================== -->
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Before running the application, ensure that you have:
+Before running the application locally, ensure that you have:
 
-- Python 3.11
-- UV package manager
-- Git
-- A Groq account and API key
-- A Supabase project
-- PostgreSQL database access
+- Python 3.11.
+- UV package manager.
+- Git.
+- A Groq account and API key.
+- A Supabase project.
+- PostgreSQL database access.
 
 ### 1. Clone the Repository
 
@@ -1428,15 +1394,25 @@ Create or configure a Supabase project.
 - Configure the authentication site URL.
 - Configure the allowed authentication redirect URLs.
 
-For local development, use:
+#### Local Development URLs
 
 ```text
 http://127.0.0.1:8000
+
+http://127.0.0.1:8000/auth
 ```
 
-For production, set the Site URL to `https://travelassist-ai.onrender.com`.
-Allow the production and local authentication redirect URLs, including
-`https://travelassist-ai.onrender.com/auth` and `http://127.0.0.1:8000/auth`.
+#### Production URLs
+
+```text
+https://travelassist-ai.onrender.com
+
+https://travelassist-ai.onrender.com/auth
+```
+
+Configure the production application URL as the Site URL
+when deploying the application and retain the required
+local development redirect URLs.
 
 ### 6. Apply Database Migrations
 
@@ -1467,14 +1443,6 @@ uv run uvicorn app.main:app --reload --no-access-log
 
 ### 8. Access the Application
 
-<div align="center">
-
-[![Open Application](https://img.shields.io/badge/Open-TravelAssist_AI-08786F?style=for-the-badge)](http://127.0.0.1:8000)
-
-[![Swagger](https://img.shields.io/badge/API-Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](http://127.0.0.1:8000/docs)
-
-</div>
-
 | Resource         | Local URL                    |
 | ---------------- | ---------------------------- |
 | Travel Assistant | http://127.0.0.1:8000        |
@@ -1484,10 +1452,6 @@ uv run uvicorn app.main:app --reload --no-access-log
 | Health Check     | http://127.0.0.1:8000/health |
 
 ---
-
-<!-- ====================================================== -->
-<!--                   ENVIRONMENT VARIABLES                -->
-<!-- ====================================================== -->
 
 ## ⚙️ Environment Variables
 
@@ -1539,17 +1503,23 @@ Pydantic Settings.
 | HTTP_TIMEOUT          | External HTTP timeout           | 15              |
 | AGENT_RECURSION_LIMIT | Agent execution recursion limit | 25              |
 
-Refer to `.env.example` for the complete configuration.
+Refer to `.env.example` for the configuration template.
 
 ---
-
-<!-- ====================================================== -->
-<!--                      API REFERENCE                     -->
-<!-- ====================================================== -->
 
 ## 🔌 API Reference
 
 TravelAssist AI exposes REST API endpoints through FastAPI.
+
+### Interactive API Documentation
+
+<div align="center">
+
+[![Swagger UI](https://img.shields.io/badge/Swagger_UI-Live_API_Documentation-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](https://travelassist-ai.onrender.com/docs)
+
+[![ReDoc](https://img.shields.io/badge/ReDoc-API_Reference-E53935?style=for-the-badge)](https://travelassist-ai.onrender.com/redoc)
+
+</div>
 
 ### API Base Path
 
@@ -1597,12 +1567,6 @@ Example response:
 }
 ```
 
-Status code:
-
-```text
-201 Created
-```
-
 ### Send Travel Query
 
 ```http
@@ -1634,20 +1598,8 @@ Example response:
 GET /api/v1/conversations
 ```
 
-Example response:
-
-```json
-{
-  "conversations": [
-    {
-      "thread_id": "550e8400-e29b-41d4-a716-446655440000",
-      "title": "Singapore Vacation",
-      "created_at": "2026-12-28T10:00:00Z",
-      "updated_at": "2026-12-28T10:15:00Z"
-    }
-  ]
-}
-```
+Returns the authenticated user's conversation metadata,
+including conversation identifiers, titles and timestamps.
 
 ### Retrieve Conversation History
 
@@ -1655,24 +1607,8 @@ Example response:
 GET /api/v1/conversations/{thread_id}
 ```
 
-Example response:
-
-```json
-{
-  "thread_id": "550e8400-e29b-41d4-a716-446655440000",
-  "title": "Singapore Vacation",
-  "messages": [
-    {
-      "role": "user",
-      "content": "Plan a three-day Singapore trip."
-    },
-    {
-      "role": "assistant",
-      "content": "Here is your personalized itinerary..."
-    }
-  ]
-}
-```
+Returns the requested conversation metadata and its
+persisted user and assistant messages.
 
 ### Rename Conversation
 
@@ -1708,7 +1644,6 @@ data without deleting independently stored itineraries.
 
 | Status Code | Description                                 |
 | ----------- | ------------------------------------------- |
-| 400         | Invalid application input                   |
 | 401         | Missing, invalid or expired authentication  |
 | 404         | Conversation not found                      |
 | 409         | User profile synchronization conflict       |
@@ -1719,24 +1654,12 @@ data without deleting independently stored itineraries.
 | 503         | Authentication service unavailable          |
 | 504         | Agent execution timeout                     |
 
-Interactive API documentation is available through
-FastAPI Swagger UI.
-
-```text
-http://127.0.0.1:8000/docs
-```
+Refer to the live Swagger documentation for the complete
+request and response schemas.
 
 ---
 
-<!-- ====================================================== -->
-<!--                     EXAMPLE PROMPTS                    -->
-<!-- ====================================================== -->
-
 ## 💬 Example Prompts
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
 
 ### 📍 Destination Discovery
 
@@ -1744,19 +1667,12 @@ http://127.0.0.1:8000/docs
 - Suggest destinations for a solo vacation.
 - Recommend places to visit in Singapore.
 
-    </td>
-    <td width="50%" valign="top">
-
 ### 🗺️ Travel Planning
 
 - Plan a three-day Singapore trip.
 - Create a family vacation itinerary.
 - Suggest activities for a weekend getaway.
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
+- Recommend heritage sites, beaches and nature attractions.
 
 ### 🌤️ Weather
 
@@ -1764,19 +1680,11 @@ http://127.0.0.1:8000/docs
 - Check the weather in Tokyo.
 - Help me plan around the weather.
 
-    </td>
-    <td width="50%" valign="top">
-
 ### 💱 Currency Conversion
 
 - Convert 100 USD to INR.
 - Convert 50,000 INR to SGD.
 - How much is 500 EUR in INR?
-
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
 
 ### 💰 Travel Budget
 
@@ -1784,19 +1692,11 @@ http://127.0.0.1:8000/docs
 - Estimate expenses for a five-day vacation.
 - Help me plan an affordable trip.
 
-    </td>
-    <td width="50%" valign="top">
-
 ### 💾 Itinerary Management
 
 - Save my travel itinerary.
 - Show my saved itineraries.
 - Retrieve my previous travel plans.
-
-      </td>
-
-    </tr>
-  </table>
 
 ### 🧠 Context-Aware Conversation
 
@@ -1819,10 +1719,6 @@ messages when generating a response within the same
 conversation thread.
 
 ---
-
-<!-- ====================================================== -->
-<!--                    TESTING AND QUALITY                 -->
-<!-- ====================================================== -->
 
 ## 🧪 Testing and Code Quality
 
@@ -1850,12 +1746,6 @@ uv run pytest
 uv run pytest -q
 ```
 
-### Run an Individual Test Module
-
-```bash
-uv run pytest tests/test_api.py -v
-```
-
 ### Check Code Quality
 
 ```bash
@@ -1866,6 +1756,12 @@ uv run ruff check .
 
 ```bash
 uv run ruff format .
+```
+
+### Verify Formatting Without Modifying Files
+
+```bash
+uv run ruff format --check .
 ```
 
 ### Verify Dependency Lock File
@@ -1910,21 +1806,35 @@ node --check app/static/session.js
 | Frontend                | Theme switching and responsive layout        |
 | API                     | Request validation and authenticated access  |
 | Database                | Schema consistency and migrations            |
+| Deployment              | Application startup and health endpoint      |
 
 ---
 
-<!-- ====================================================== -->
-<!--                     DEPLOYMENT                         -->
-<!-- ====================================================== -->
-
 ## ☁️ Deployment
 
-TravelAssist AI is deployed on Render as a single FastAPI
-web service, serving both the backend APIs and the
-frontend application.
+TravelAssist AI is deployed as a cloud-hosted FastAPI
+web service on Render, serving both the backend APIs
+and frontend application.
 
 PostgreSQL, authentication and LLM inference are
 provided through external hosted services.
+
+### 🌐 Live Deployment
+
+<div align="center">
+
+[![Launch Application](https://img.shields.io/badge/Launch_Application-TravelAssist_AI-08786F?style=for-the-badge&logo=render&logoColor=white)](https://travelassist-ai.onrender.com)
+
+</div>
+
+| Resource          | URL                                                                        |
+| ----------------- | -------------------------------------------------------------------------- |
+| Live Application  | [TravelAssist AI](https://travelassist-ai.onrender.com)                    |
+| Authentication    | [Sign In](https://travelassist-ai.onrender.com/auth)                       |
+| API Documentation | [Swagger UI](https://travelassist-ai.onrender.com/docs)                    |
+| API Reference     | [ReDoc](https://travelassist-ai.onrender.com/redoc)                        |
+| Health Check      | [Application Health](https://travelassist-ai.onrender.com/health)          |
+| Source Code       | [GitHub Repository](https://github.com/Balajibalu7899/ai-travel-assistant) |
 
 ### Deployment Architecture
 
@@ -1944,6 +1854,12 @@ provided through external hosted services.
 }}%%
 
 flowchart TD
+
+    DEV["💻 Local Development"]
+
+    GITHUB["GitHub Repository<br/>main branch"]
+
+    BLUEPRINT["📄 Render Blueprint<br/>render.yaml"]
 
     USER(["🌍 Web Browser"])
 
@@ -1985,6 +1901,12 @@ flowchart TD
         CURRENCY["💱 Currency API"]
     end
 
+    DEV -->|Git Push| GITHUB
+
+    GITHUB --> BLUEPRINT
+
+    BLUEPRINT -->|Build and Deploy| API
+
     USER -->|HTTPS| WEB
 
     WEB <-->|Authentication| AUTH
@@ -2013,6 +1935,8 @@ flowchart TD
 
     classDef service fill:#40351D,stroke:#FBBF24,color:#FFFFFF;
 
+    classDef source fill:#253041,stroke:#94A3B8,color:#FFFFFF;
+
     class USER user;
 
     class WEB,API hosting;
@@ -2024,6 +1948,8 @@ flowchart TD
     class GROQ inference;
 
     class WEATHER,CURRENCY service;
+
+    class DEV,GITHUB,BLUEPRINT source;
 
     style HOSTING fill:#102238,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
 
@@ -2044,76 +1970,131 @@ flowchart TD
 
 ![Groq](https://img.shields.io/badge/Groq-AI_Inference-F55036?style=for-the-badge)
 
+![GitHub](https://img.shields.io/badge/GitHub-Continuous_Deployment-181717?style=for-the-badge&logo=github&logoColor=white)
+
 </div>
 
-| Component         | Platform                          |
-| ----------------- | --------------------------------- |
-| Backend Hosting   | Render                            |
-| Frontend Hosting  | FastAPI static files on Render    |
-| Database          | Supabase PostgreSQL               |
-| Authentication    | Supabase Auth                     |
-| Persistent Memory | LangGraph PostgreSQL checkpointer |
-| LLM Inference     | Groq                              |
+| Component                | Platform                          |
+| ------------------------ | --------------------------------- |
+| Backend Hosting          | Render                            |
+| Frontend Hosting         | FastAPI static files on Render    |
+| Database                 | Supabase PostgreSQL               |
+| Authentication           | Supabase Auth                     |
+| Persistent Memory        | LangGraph PostgreSQL checkpointer |
+| LLM Inference            | Groq                              |
+| Source Control           | GitHub                            |
+| Deployment Configuration | Render Blueprint                  |
+| Transport Security       | HTTPS                             |
 
-### Deployment Preparation
+### Deployment Configuration
 
-Install locked production dependencies:
+The application uses a Render Blueprint configuration
+maintained in the repository root:
+
+```text
+render.yaml
+```
+
+The Blueprint defines:
+
+- Python runtime.
+- Free web service instance.
+- GitHub main branch.
+- Dependency installation command.
+- Uvicorn startup command.
+- Application health endpoint.
+- Environment variables.
+- Private credential configuration.
+
+### Build Command
 
 ```bash
 uv sync --locked --no-dev
 ```
 
-Apply database migrations to the target database:
+### Production Start Command
 
 ```bash
-uv run alembic upgrade head
+uv run --no-sync uvicorn app.main:app \
+  --host 0.0.0.0 \
+  --port $PORT \
+  --workers 1 \
+  --no-access-log
 ```
 
-Production application start command:
+### Health Check
 
-```bash
-uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+```text
+/health
 ```
 
-Deployment configuration must include:
+### Deploying Your Own Instance
 
-- Required environment variables.
-- PostgreSQL connection configuration.
-- Groq API credential.
-- Supabase project configuration.
-- Production authentication redirect URLs.
-- Database migrations.
-- Application health endpoint.
+1. Fork or clone the GitHub repository.
+2. Create a Render account.
+3. Connect your GitHub repository.
+4. Create a Blueprint using `render.yaml`.
+5. Configure the required environment variables.
+6. Apply database migrations to your target database.
+7. Deploy the application.
+8. Configure Supabase authentication URLs.
+9. Verify application startup and functionality.
 
-### Live Deployment
+### Required Production Credentials
 
-| Resource          | URL                                                                        |
-| ----------------- | -------------------------------------------------------------------------- |
-| Live Application  | [Launch TravelAssist AI](https://travelassist-ai.onrender.com)             |
-| API Documentation | [Swagger UI](https://travelassist-ai.onrender.com/docs)                    |
-| Health Check      | [Application Health](https://travelassist-ai.onrender.com/health)          |
-| Source Code       | [GitHub Repository](https://github.com/Balajibalu7899/ai-travel-assistant) |
+The following values are configured privately
+through the Render dashboard.
 
-### Hosting Configuration
+| Environment Variable     | Purpose                        |
+| ------------------------ | ------------------------------ |
+| GROQ_API_KEY             | LLM inference                  |
+| DATABASE_URL             | PostgreSQL connectivity        |
+| SUPABASE_URL             | Supabase project configuration |
+| SUPABASE_PUBLISHABLE_KEY | Supabase authentication        |
 
-- Render free web service with HTTPS.
-- Blueprint-based infrastructure configuration in [`render.yaml`](render.yaml).
-- GitHub-based continuous deployment from the `main` branch.
-- Locked production dependencies installed with UV.
-- Supabase PostgreSQL and authentication.
-- Groq LLM inference.
-- Private environment variables configured in the Render dashboard.
-- Database migrations applied separately before deployment.
+Actual credential values are not stored in
+`render.yaml` or the public GitHub repository.
 
-> **Free-tier note:** The initial request after inactivity may take
-> 50 seconds or longer due to cold-start behavior. AI responses
-> depend on external API availability and provider usage limits.
+### Continuous Deployment
+
+Render is connected to the GitHub main branch.
+
+The deployment workflow follows:
+
+```text
+Local Development
+        |
+        v
+Git Commit and Push
+        |
+        v
+GitHub Main Branch
+        |
+        v
+Render Build and Deployment
+        |
+        v
+Updated Public Application
+```
+
+### Free-Tier Hosting Notice
+
+TravelAssist AI uses Render's free web service.
+
+- Inactive instances may spin down.
+- The first request after inactivity may take
+  50 seconds or longer.
+- LLM requests are subject to Groq usage limits.
+- Database and authentication usage are subject
+  to Supabase plan limits.
+- External travel APIs may have availability
+  and rate-limit restrictions.
+
+The deployed application is intended for portfolio
+demonstrations and educational use rather than
+production-scale workloads.
 
 ---
-
-<!-- ====================================================== -->
-<!--                     DESIGN DECISIONS                   -->
-<!-- ====================================================== -->
 
 ## 🧩 Design Decisions
 
@@ -2123,9 +2104,9 @@ LangChain tool calling enables the model to dynamically
 select travel-related operations based on the user's
 request.
 
-The application can interact with external services and
-persistent records instead of relying exclusively on
-generated text.
+The application can interact with external services
+and persistent records instead of relying exclusively
+on generated text.
 
 ### 🧠 Persistent Memory Instead of Temporary State
 
@@ -2141,7 +2122,7 @@ operations for database access and external API requests.
 ### 🧱 Modular Service Layer
 
 Travel-related operations are separated into dedicated
-service modules, improving maintainability, readability
+services, improving maintainability, readability
 and testability.
 
 ### 🔐 User-Isolated Conversations
@@ -2151,9 +2132,9 @@ checks restrict access to user-specific application data.
 
 ### ♻️ Shared Application Resources
 
-The HTTP client, database engine, LangChain agent and
-PostgreSQL checkpointer are reused instead of being
-initialized for each request.
+The authentication HTTP client, database engine, LangChain
+agent and PostgreSQL checkpointer are reused instead of
+being initialized for each request.
 
 ### 🎨 Lightweight Frontend
 
@@ -2171,11 +2152,16 @@ Alembic manages application database schema changes,
 while LangGraph initializes and manages its checkpoint
 storage.
 
----
+### ☁️ Lightweight Cloud Deployment
 
-<!-- ====================================================== -->
-<!--                      LIMITATIONS                       -->
-<!-- ====================================================== -->
+The frontend and backend are hosted together as one
+FastAPI web service, avoiding separate frontend hosting
+and unnecessary infrastructure components.
+
+Supabase provides persistent data storage and authentication,
+while Groq provides externally hosted LLM inference.
+
+---
 
 ## ⚠️ Limitations
 
@@ -2192,14 +2178,14 @@ Current limitations include:
 - Remote database latency can affect conversation loading.
 - Conversation title search operates on loaded history.
 - AI responses are returned after agent execution completes.
-- Travel prices and availability should be independently verified.
+- Free cloud instances may experience cold-start delays.
+- Registration and email delivery depend on Supabase
+  authentication configuration and service limits.
+- Travel prices and availability should be verified
+  independently.
 - The application does not directly book flights or hotels.
 
 ---
-
-<!-- ====================================================== -->
-<!--                    FUTURE ENHANCEMENTS                 -->
-<!-- ====================================================== -->
 
 ## 🔮 Future Enhancements
 
@@ -2214,20 +2200,17 @@ Potential future improvements include:
 - Multilingual travel assistance.
 - Expanded automated frontend testing.
 - Enhanced request cancellation and recovery.
+- Application-level request quotas and rate limiting.
 
 These enhancements are optional and are not required
 for the existing application workflow.
 
 ---
 
-<!-- ====================================================== -->
-<!--                     PROJECT HIGHLIGHTS                 -->
-<!-- ====================================================== -->
-
 ## 🎯 Engineering Highlights
 
 TravelAssist AI demonstrates practical experience in
-building an end-to-end AI-powered application.
+building and deploying an end-to-end AI-powered application.
 
 <div align="center">
 
@@ -2237,7 +2220,7 @@ building an end-to-end AI-powered application.
       <h2>🤖</h2>
       <strong>Generative AI</strong>
       <br><br>
-      LLM integration, tool calling
+      LLM integration, 12 custom tools
       and agent orchestration
     </td>
     <td align="center" width="33%">
@@ -2278,15 +2261,34 @@ building an end-to-end AI-powered application.
       and dependency management
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <h2>☁️</h2>
+      <strong>Cloud Deployment</strong>
+      <br><br>
+      Render hosting, Blueprints
+      and public HTTPS endpoints
+    </td>
+    <td align="center">
+      <h2>🔄</h2>
+      <strong>Continuous Deployment</strong>
+      <br><br>
+      GitHub-based builds
+      and automated deployments
+    </td>
+    <td align="center">
+      <h2>🧠</h2>
+      <strong>Persistent AI Memory</strong>
+      <br><br>
+      LangGraph state management
+      and user-scoped checkpoints
+    </td>
+  </tr>
 </table>
 
 </div>
 
 ---
-
-<!-- ====================================================== -->
-<!--                       REFERENCES                       -->
-<!-- ====================================================== -->
 
 ## 📚 Technology References
 
@@ -2306,12 +2308,9 @@ building an end-to-end AI-powered application.
 - [Ruff](https://docs.astral.sh/ruff/)
 - [UV](https://docs.astral.sh/uv/)
 - [Render](https://render.com/)
+- [Mermaid](https://mermaid.js.org/)
 
 ---
-
-<!-- ====================================================== -->
-<!--                         LICENSE                        -->
-<!-- ====================================================== -->
 
 ## 📄 License
 
@@ -2323,20 +2322,22 @@ distribution terms are finalized.
 
 ---
 
-<!-- ====================================================== -->
-<!--                         AUTHOR                         -->
-<!-- ====================================================== -->
-
 ## 👨‍💻 Author
 
 <div align="center">
 
-### [Balaji](https://github.com/Balajibalu7899)
+### Balaji
 
-**TravelAssist AI — Full-Stack Agentic AI Application**
+**Full-Stack Agentic AI Application — TravelAssist AI**
 
 Built with Python, LangChain, LangGraph, Groq,
 FastAPI, PostgreSQL and modern web technologies.
+
+<br>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Balajibalu7899-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Balajibalu7899)
+
+[![Live Project](https://img.shields.io/badge/Live_Project-TravelAssist_AI-08786F?style=for-the-badge&logo=render&logoColor=white)](https://travelassist-ai.onrender.com)
 
 <br>
 
